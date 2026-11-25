@@ -1,0 +1,11 @@
+[
+  {
+    "codigo_tienda": "newmarket",
+    "nombre_comercial": "Newmarket Venezuela",
+    "logo_url": "http://192.168.60.10:7005/static/logo.png",
+    "color_primario": "#CA1E38",
+    "api_base_url": "http://192.168.60.10:7005",
+    "socket_url": "http://192.168.60.10:3010",
+    "activo": true
+  }
+]
