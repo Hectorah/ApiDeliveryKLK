@@ -11,6 +11,13 @@ export const CONFIG = {
     'klk-tracking-internal-secret',
   gpsSampleSeconds: Math.max(15, Number(process.env.GPS_DB_SAMPLE_SECONDS || 45)),
   enableDbSampling: process.env.ENABLE_DB_SAMPLING === 'true',
+  routing: {
+    provider: (process.env.ROUTING_PROVIDER || 'osrm').toLowerCase(),
+    osrmBaseUrl: (process.env.OSRM_BASE_URL || 'https://router.project-osrm.org').replace(/\/+$/, ''),
+    deviationMeters: Math.max(40, Number(process.env.ROUTE_DEVIATION_METERS || 90)),
+    recalcCooldownMs: Math.max(10, Number(process.env.ROUTE_RECALC_COOLDOWN_SECONDS || 20)) * 1000,
+    timeoutMs: Math.max(2000, Number(process.env.ROUTING_TIMEOUT_MS || 10000)),
+  },
   db: {
     host: process.env.DATABASE_HOST || 'localhost',
     port: Number(process.env.DATABASE_PORT || 1433),
