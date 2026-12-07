@@ -335,6 +335,30 @@ app.post('/internal/events/estado-entrega', verifyInternalSecret, async (req: Re
     });
   }
 
+  if (['en_camino', 'cancelado', 'fallido'].includes(String(estado))) {
+    const sysText =
+      String(estado) === 'en_camino'
+        ? 'El repartidor ha iniciado la ruta hacia tu ubicación.'
+        : 'La entrega ha sido cancelada. Si necesitas ayuda, comunícate con soporte.';
+    try {
+      const sysMsg = await insertOrderChatMessage({
+        entregaId: Number(entrega_id),
+        pedidoId: Number(pedido_id),
+        emisorTipo: 'SISTEMA',
+        emisorId: 'SISTEMA',
+        emisorNombre: 'Sistema',
+        mensaje: sysText,
+      });
+      const list = chatMessagesByOrderRoom.get(oRoom) || [];
+      list.push(sysMsg);
+      if (list.length > 100) list.shift();
+      chatMessagesByOrderRoom.set(oRoom, list);
+      io.to(oRoom).emit('nuevo_mensaje_chat', sysMsg);
+    } catch (err) {
+      console.warn('[Chat] Error emitiendo notificación de sistema:', err);
+    }
+  }
+
   if (['entregado', 'cancelado', 'fallido'].includes(String(estado))) {
     lastLocationByOrderRoom.delete(oRoom);
     activeRouteByOrderRoom.delete(oRoom);

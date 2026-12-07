@@ -1,6 +1,6 @@
 import { getSqlPool, sql } from './dbPool.js';
 
-export type ChatSenderRole = 'CLIENTE' | 'REPARTIDOR';
+export type ChatSenderRole = 'CLIENTE' | 'REPARTIDOR' | 'SISTEMA';
 
 export interface ChatMessageRecord {
   id: number;
@@ -80,7 +80,12 @@ export async function fetchOrderChatMessages(pedidoId: number): Promise<ChatMess
     id: Number(r.id),
     entrega_id: Number(r.entrega_id),
     pedido_id: Number(r.pedido_id),
-    emisor_tipo: r.emisor_tipo === 'REPARTIDOR' ? 'REPARTIDOR' : 'CLIENTE',
+    emisor_tipo:
+      r.emisor_tipo === 'REPARTIDOR'
+        ? 'REPARTIDOR'
+        : r.emisor_tipo === 'SISTEMA'
+          ? 'SISTEMA'
+          : 'CLIENTE',
     emisor_id: String(r.emisor_id),
     emisor_nombre: String(r.emisor_nombre),
     mensaje: String(r.mensaje),
